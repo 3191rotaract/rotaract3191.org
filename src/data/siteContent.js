@@ -14,6 +14,7 @@ export const navItems = [
   {
     label: 'Events',
     dropdown: [
+      { label: 'Tarang', path: '/tarang' },
       { label: 'Wheels of Hope', path: '/wheels-of-hope' },
       { label: 'Calendar', path: '/calendar' }
     ]

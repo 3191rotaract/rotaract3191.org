@@ -34,6 +34,7 @@ const RotaCampChairNominations = lazy(() => import('./pages/RotaCampChairNominat
 const AvenueDirectorsData = lazy(() => import('./pages/AvenueDirectorsData.jsx'))
 const ConferenceCoreTeam = lazy(() => import('./pages/ConferenceCoreTeam.jsx'))
 const WheelsOfHope = lazy(() => import('./pages/WheelsOfHope.jsx'))
+const Tarang = lazy(() => import('./pages/Tarang.jsx'))
 const TopGunRecognition = lazy(() => import('./pages/TopGunRecognition.jsx'))
 
 function App() {
@@ -70,10 +71,11 @@ function App() {
       <div style={{ opacity: showPreloader ? 0 : 1, transition: 'opacity 0.6s ease' }}>
         <Suspense fallback={null}>
           <Routes>
-            {/* Full-bleed takeover page — deliberately outside SiteLayout so it
-                isn't padded/rounded into a card and gets its own themed nav
+            {/* Full-bleed takeover pages — deliberately outside SiteLayout so they
+                aren't padded/rounded into a card and get their own themed nav
                 instead of the site's default Navbar/Footer. */}
             <Route path="roh-se-roobaroo" element={<RohSeRooBaroo />} />
+            <Route path="tarang" element={<Tarang />} />
 
             <Route element={<SiteLayout />}>
               <Route index element={<Home />} />
