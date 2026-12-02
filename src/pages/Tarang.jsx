@@ -923,9 +923,9 @@ export default function Tarang() {
                 })}
               </div>
 
-              {/* Partner Clubs — Design & PR (both club logos in the same div) */}
+              {/* Partner Clubs — Design & PR (all club logos in the same div) */}
               <div className="pt-4">
-                <div className="mx-auto max-w-3xl text-center">
+                <div className="mx-auto max-w-4xl text-center">
                   <span className="inline-block rounded-full bg-[#5b8ec9]/20 px-4 py-1 text-xs font-extrabold uppercase tracking-[0.22em] text-[#194696]">
                     Partner Clubs
                   </span>
@@ -938,7 +938,7 @@ export default function Tarang() {
                     </div>
 
                     <div className="rounded-[2rem] border-[3px] border-[#153264] bg-[#fffdf8] p-1 shadow-[0_14px_34px_rgba(21,50,100,0.1)]">
-                      <div className="flex flex-col items-center justify-center gap-6 rounded-[1.7rem] border-[3px] border-[#f5b027] bg-white px-6 py-8 sm:flex-row sm:gap-12 sm:px-10">
+                      <div className="flex flex-col items-center justify-center gap-6 rounded-[1.7rem] border-[3px] border-[#f5b027] bg-white px-6 py-8 md:flex-row md:flex-wrap md:gap-10 md:px-10">
                         <img
                           src="/assets/Events/tarang/ssmrv-logo.png"
                           alt="Rotaract Club of S.S.M.R.V. College"
@@ -946,12 +946,21 @@ export default function Tarang() {
                         />
                         <span
                           aria-hidden="true"
-                          className="h-px w-24 bg-[#153264]/15 sm:h-14 sm:w-px"
+                          className="h-px w-24 bg-[#153264]/15 md:h-14 md:w-px"
                         />
                         <img
                           src="/assets/Events/tarang/nmims-logo.png"
                           alt="Rotaract Club of NMIMS"
                           className="h-16 w-auto max-w-[200px] object-contain sm:h-20"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="h-px w-24 bg-[#153264]/15 md:h-14 md:w-px"
+                        />
+                        <img
+                          src="/assets/Events/tarang/bangalore-high-grounds-logo.png"
+                          alt="Rotaract Club of Bangalore High Grounds"
+                          className="h-16 w-auto max-w-[210px] object-contain sm:h-20"
                         />
                       </div>
                     </div>
