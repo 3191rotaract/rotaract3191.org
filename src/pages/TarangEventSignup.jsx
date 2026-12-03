@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   AlertCircle,
   Building2,
@@ -38,6 +38,9 @@ const EVENTS = [
   'Science Exhibition',
 ]
 
+// 11:59 PM IST on December 3, 2026 (UTC+05:30).
+const REGISTRATION_CLOSE_AT = Date.UTC(2026, 11, 3, 18, 29, 0)
+
 const EMPTY_FORM = {
   zoneName: '',
   clubName: '',
@@ -59,8 +62,16 @@ const EMPTY_FORM = {
 export default function TarangEventSignup() {
   const [form, setForm] = useState(EMPTY_FORM)
   const [fieldErrors, setFieldErrors] = useState({})
+  const [formClosed, setFormClosed] = useState(() => Date.now() >= REGISTRATION_CLOSE_AT)
   const { status, error, submit } = useFormSubmit('submit-tarang-event-signup')
   const selectedZone = ZONES.find((zone) => zone.name === form.zoneName)
+
+  useEffect(() => {
+    const updateClosedState = () => setFormClosed(Date.now() >= REGISTRATION_CLOSE_AT)
+    updateClosedState()
+    const timer = window.setInterval(updateClosedState, 1000)
+    return () => window.clearInterval(timer)
+  }, [])
 
   function updateField(name, value) {
     setForm((prev) => ({ ...prev, [name]: value }))
@@ -121,6 +132,10 @@ export default function TarangEventSignup() {
 
   async function handleSubmit(event) {
     event.preventDefault()
+    if (Date.now() >= REGISTRATION_CLOSE_AT) {
+      setFormClosed(true)
+      return
+    }
     if (!validate()) return
 
     const ok = await submit(form)
@@ -160,12 +175,20 @@ export default function TarangEventSignup() {
         <div className="border-b border-slate-100 px-8 py-5">
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-slate-600">
             <span className="inline-flex items-center gap-2"><CalendarDays size={16} className="text-[#d41367]" /> Event Date: December 20, 2026</span>
-            <span className="inline-flex items-center gap-2"><CalendarDays size={16} className="text-[#d41367]" /> Registration Deadline: November 24, 2026</span>
+            <span className="inline-flex items-center gap-2"><CalendarDays size={16} className="text-[#d41367]" /> Registration Deadline: December 3, 2026 at 11:59 PM IST</span>
           </div>
           <p className="mt-3 text-sm text-slate-500">Activity allocation is on a first-come, first-served basis. Apply early to secure your preferred activity.</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6 p-8">
+        {formClosed && (
+          <div className="flex items-start gap-2 border-b border-amber-100 bg-amber-50 px-8 py-3 text-sm font-semibold text-amber-800">
+            <AlertCircle size={16} className="mt-0.5 shrink-0" />
+            <span>Tarang Event SignUp registration is now closed. The form below is read-only.</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit}>
+          <fieldset disabled={formClosed} className="space-y-6 p-8 disabled:opacity-60">
           <div className="grid gap-6 sm:grid-cols-2">
             <FormField label="Zone Name" error={fieldErrors.zoneName}>
               <div className="relative"><MapPin size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" /><select value={form.zoneName} onChange={(e) => updateZone(e.target.value)} className={selectClasses}><option value="">Select your zone</option>{ZONES.map((zone) => <option key={zone.id} value={zone.name}>{zone.name}</option>)}</select><ChevronDown size={16} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" /></div>
@@ -244,6 +267,7 @@ export default function TarangEventSignup() {
             <p>Rtr. Utsav Kumar Sahoo · Event Co-Chair · +91 9113278597</p>
             <p>Rtr. Adithya N · Event Secretary · +91 9538360971</p>
           </div>
+          </fieldset>
         </form>
       </div>
     </div>
