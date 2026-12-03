@@ -9,12 +9,15 @@ import {
   Bus,
   CalendarDays,
   Check,
+  Clapperboard,
   Copy,
   Download,
+  FlaskConical,
   Heart,
   Home as HomeIcon,
   Megaphone,
   MessageCircle,
+  Music,
   Palette,
   Paperclip,
   PartyPopper,
@@ -29,6 +32,7 @@ import {
 
 const NAV_LINKS = [
   { label: 'What is Tarang', href: '#about' },
+  { label: 'Events', href: '#lineup' },
   { label: 'Get Involved', href: '#clubs' },
   { label: 'Sponsor ₹599', href: '#sponsor' },
   { label: 'Team', href: '#team' },
@@ -54,6 +58,39 @@ const HIGHLIGHTS = [
     icon: BookOpen,
     title: 'Books & Learning Essentials',
     desc: 'Take home thoughtful books, stationery, and creative essentials to keep dreams soaring.',
+  },
+]
+
+const EVENT_LINEUP = [
+  {
+    category: 'Music',
+    icon: Music,
+    accent: 'bg-sky-500/15 text-sky-700 border-sky-200',
+    events: ['Solo Singing', 'Group Singing'],
+  },
+  {
+    category: 'Dance',
+    icon: Sparkles,
+    accent: 'bg-[#d41367]/10 text-[#d41367] border-[#d41367]/20',
+    events: ['Solo Dance', 'Group Dance'],
+  },
+  {
+    category: 'Performances',
+    icon: Clapperboard,
+    accent: 'bg-amber-500/15 text-amber-800 border-amber-200',
+    events: ['Mono Acting', 'Drama', 'Fancy Dress'],
+  },
+  {
+    category: 'Creativity',
+    icon: Palette,
+    accent: 'bg-rose-500/10 text-rose-700 border-rose-200',
+    events: ['Drawing', 'Origami'],
+  },
+  {
+    category: 'Knowledge & Innovation',
+    icon: FlaskConical,
+    accent: 'bg-indigo-500/10 text-indigo-700 border-indigo-200',
+    events: ['Science Exhibition', 'Quiz', 'Spelling Bee'],
   },
 ]
 
@@ -255,6 +292,7 @@ export default function Tarang() {
   const [selectedTier, setSelectedTier] = useState(1)
   const [customAmount, setCustomAmount] = useState('')
   const [qrDataUrl, setQrDataUrl] = useState('')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const parsedCustom = Number(customAmount)
   const effectiveAmount =
@@ -318,45 +356,102 @@ export default function Tarang() {
       <CarnivalAwning />
 
       {/* STICKY THEMED NAV */}
-      <header className="sticky top-0 z-40 border-b border-[#153264]/15 bg-[#fbf6ea]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3 lg:px-8">
-          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <a href="#top" className="flex items-center gap-2 sm:gap-3">
-              <img
-                src="/assets/brand-centre/2026-27/event-logos/Tarang.png"
-                alt="Tarang 2026"
-                className="h-9 w-auto shrink-0 sm:h-12"
-              />
-              <span className="h-5 w-px shrink-0 bg-[#153264]/20 sm:h-6" aria-hidden="true" />
-              <img
-                src="/assets/brand-centre/2026-27/Rotaract 3191 CLA - Cranberry.png"
-                alt="Rotaract District 3191"
-                className="h-7 w-auto shrink-0 sm:h-9"
-              />
-            </a>
+      <header className="sticky top-0 z-40 border-b border-[#153264]/15 bg-[#fbf6ea]/95 backdrop-blur-md">
+        <div className="mx-auto max-w-7xl px-3 py-2.5 sm:px-6 sm:py-3 lg:px-8">
+          <div className="flex items-center justify-between gap-2 sm:gap-3">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+              <a
+                href="#top"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2.5 sm:gap-3"
+              >
+                <img
+                  src="/assets/Events/tarang/tarang-logo.png"
+                  alt="Tarang 2026"
+                  className="h-9 w-auto shrink-0 sm:h-12"
+                />
+                <span className="h-5 w-px shrink-0 bg-[#153264]/20 sm:h-6" aria-hidden="true" />
+                <img
+                  src="/assets/brand-centre/2026-27/Rotaract 3191 CLA - Cranberry.png"
+                  alt="Rotaract District 3191"
+                  className="h-8 w-auto shrink-0 sm:h-9"
+                />
+              </a>
+            </div>
+
+            <nav aria-label="Tarang navigation" className="flex shrink-0 items-center gap-2">
+              <div className="hidden items-center gap-1.5 md:flex">
+                {NAV_LINKS.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="rounded-full px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#153264]/80 transition hover:bg-[#153264] hover:text-[#fbf6ea]"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+              <Link
+                to="/"
+                className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#153264] bg-white px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#153264] shadow-xs transition hover:bg-[#153264] hover:text-white"
+              >
+                <ArrowLeft size={13} />
+                Back to Main Page
+              </Link>
+
+              <button
+                type="button"
+                aria-label="Toggle Tarang navigation menu"
+                aria-expanded={mobileMenuOpen}
+                onClick={() => setMobileMenuOpen((open) => !open)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#153264]/25 bg-white text-[#153264] shadow-xs transition hover:border-[#153264] md:hidden"
+              >
+                <span className="relative flex h-4 w-5 flex-col justify-between">
+                  <span
+                    className={`h-0.5 w-full rounded-full bg-current transition ${
+                      mobileMenuOpen ? 'translate-y-1.5 rotate-45' : ''
+                    }`}
+                  />
+                  <span
+                    className={`h-0.5 w-full rounded-full bg-current transition ${
+                      mobileMenuOpen ? 'opacity-0' : ''
+                    }`}
+                  />
+                  <span
+                    className={`h-0.5 w-full rounded-full bg-current transition ${
+                      mobileMenuOpen ? '-translate-y-1.5 -rotate-45' : ''
+                    }`}
+                  />
+                </span>
+              </button>
+            </nav>
           </div>
 
-          <nav aria-label="Tarang navigation" className="flex shrink-0 items-center gap-2">
-            <div className="hidden items-center gap-1.5 md:flex">
+          {mobileMenuOpen && (
+            <nav
+              aria-label="Mobile Tarang navigation"
+              className="mt-3 flex flex-col gap-1.5 rounded-2xl border-2 border-[#153264]/15 bg-white p-2.5 shadow-lg md:hidden"
+            >
               {NAV_LINKS.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
-                  className="rounded-full px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#153264]/80 transition hover:bg-[#153264] hover:text-[#fbf6ea]"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-xl px-4 py-2.5 text-center text-xs font-extrabold uppercase tracking-wider text-[#153264] transition hover:bg-[#fbf6ea]"
                 >
                   {item.label}
                 </a>
               ))}
-            </div>
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#153264] bg-white px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#153264] shadow-xs transition hover:bg-[#153264] hover:text-white sm:px-4 sm:text-xs"
-            >
-              <ArrowLeft size={13} />
-              <span className="sm:hidden">Main Page</span>
-              <span className="hidden sm:inline">Back to Main Page</span>
-            </Link>
-          </nav>
+              <Link
+                to="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mt-1 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[#153264] bg-[#153264] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white transition hover:bg-[#194696]"
+              >
+                <ArrowLeft size={13} />
+                Back to Main Page
+              </Link>
+            </nav>
+          )}
         </div>
       </header>
 
@@ -394,7 +489,7 @@ export default function Tarang() {
               <div className="flex flex-col items-center justify-center lg:order-2 lg:col-span-5">
                 <div className="relative flex w-full max-w-xs flex-col items-center rounded-3xl border-2 border-[#f5b027] bg-white/80 p-6 shadow-lg backdrop-blur-xs sm:max-w-sm sm:p-8">
                   <img
-                    src="/assets/brand-centre/2026-27/event-logos/Tarang.png"
+                    src="/assets/Events/tarang/tarang-logo.png"
                     alt="Tarang — Empowering Dreams, One Wave at a Time"
                     className="h-auto max-h-60 w-full object-contain drop-shadow-sm"
                   />
@@ -540,6 +635,94 @@ export default function Tarang() {
             </div>
           </section>
 
+          {/* 2B. 12 EVENTS LINEUP */}
+          <section
+            id="lineup"
+            className="scroll-mt-24 relative overflow-hidden rounded-[2rem] border-2 border-[#153264]/20 bg-[linear-gradient(155deg,#fffaf0_0%,#fef2e8_45%,#e4f1fe_100%)] p-6 shadow-lg sm:p-10 space-y-8"
+          >
+            <div className="mx-auto max-w-3xl text-center space-y-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#153264]/15 bg-white/85 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#194696]">
+                The TARANG 2026 Event Lineup
+              </div>
+              <h2
+                className="text-3xl text-[#153264] drop-shadow-[1px_2px_0px_#f5b027] sm:text-4xl lg:text-5xl"
+                style={{ fontFamily: "'Rye', serif" }}
+              >
+                12 EVENTS. ONE BIG STAGE.
+              </h2>
+              <p
+                className="text-2xl font-bold text-[#d41367] sm:text-3xl"
+                style={{ fontFamily: "'Caveat', cursive" }}
+              >
+                Countless Talents!
+              </p>
+              <p className="text-sm font-medium leading-relaxed text-[#153264]/85 sm:text-base">
+                From music and dance to creativity, science, and everything in between — there’s something for every child to explore, experience, and shine!
+              </p>
+            </div>
+
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              {/* Left: Provided 12-Events Photo Collage */}
+              <div className="lg:col-span-6">
+                <div className="overflow-hidden rounded-3xl border-[3px] border-[#153264] bg-white p-1.5 shadow-[0_16px_38px_rgba(21,50,100,0.12)]">
+                  <div className="overflow-hidden rounded-[1.35rem] border-2 border-[#f5b027]">
+                    <img
+                      src="/assets/Events/tarang/events-collage.webp"
+                      alt="Tarang 12 Events collage — Solo Dance, Origami, Science Exhibition, Group Dance, Mono Acting, Group Singing, Quiz, Spelling Bee, Fancy Dress, Solo Singing, Drawing, and Drama"
+                      className="h-auto w-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: 5 Structured Event Categories */}
+              <div className="space-y-4 lg:col-span-6">
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                  {EVENT_LINEUP.map((group, idx) => {
+                    const Icon = group.icon
+                    const isLast = idx === EVENT_LINEUP.length - 1
+                    return (
+                      <div
+                        key={group.category}
+                        className={`rounded-3xl border-2 border-[#f0b45c]/70 bg-white/95 p-4 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md ${isLast ? 'sm:col-span-2' : ''
+                          }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <span
+                            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${group.accent}`}
+                          >
+                            <Icon size={18} />
+                          </span>
+                          <h3 className="text-base font-black text-[#153264]">
+                            {group.category}
+                          </h3>
+                        </div>
+
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {group.events.map((eventName) => (
+                            <span
+                              key={eventName}
+                              className="rounded-xl border border-[#153264]/15 bg-[#fbf6ea] px-3 py-1 text-xs font-extrabold text-[#153264] sm:text-sm"
+                            >
+                              {eventName}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+
+                <div className="pt-1 text-center lg:text-left">
+                  <p className="inline-block rounded-2xl border border-[#153264]/15 bg-[#153264] px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.16em] text-[#fbf6ea] sm:text-sm">
+                    12 Exciting Opportunities · Endless Possibilities · One Unforgettable Day!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* 3. CLUBS & COLLABORATION (POSTER 2 & POSTER 3 INSPIRED) */}
           <section id="clubs" className="scroll-mt-24 space-y-8">
             {/* Part A: Children's Home & NGO Registration (Poster 2 Theme) */}
@@ -624,9 +807,54 @@ export default function Tarang() {
             id="sponsor"
             className="scroll-mt-24 relative overflow-hidden rounded-[2rem] border-2 border-[#153264]/20 bg-[linear-gradient(180deg,#e4f0fb_0%,#f7fbff_100%)] p-6 shadow-xl sm:p-10"
           >
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-              {/* Left: Royal Blue QR Frame matching Poster 4 */}
-              <div className="lg:col-span-5">
+            <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-8">
+              {/* Block 1: Intro + What Your Contribution Helps Provide (Mobile: above QR | Desktop: top-right) */}
+              <div className="order-1 space-y-6 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-start-1">
+                <div className="space-y-2">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#d41367]">
+                    A Small Contribution. A Bigger Smile.
+                  </p>
+                  <h2 className="text-3xl font-black uppercase leading-tight text-[#d41367] sm:text-4xl">
+                    Provide Them a Day Full of Joy and Happiness!
+                  </h2>
+                  <p className="inline-block rounded-lg bg-[#f5b027]/25 px-3 py-1 text-sm font-extrabold text-[#b45309]">
+                    *No Minimum / Maximum Contribution — sponsor one child, multiple children, or contribute any amount.
+                  </p>
+                </div>
+
+                {/* What ₹599 provides */}
+                <div className="space-y-3">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#153264]">
+                    What Your Contribution Helps Provide
+                  </p>
+                  <div className="grid gap-3.5 sm:grid-cols-2">
+                    {SPONSORSHIP_ITEMS.map((item) => {
+                      const Icon = item.icon
+                      return (
+                        <div
+                          key={item.title}
+                          className="rounded-2xl border border-[#153264]/15 bg-white p-4 shadow-2xs"
+                        >
+                          <div className="flex items-center gap-3">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f5b027]/20 text-[#153264]">
+                              <Icon size={20} />
+                            </div>
+                            <h3 className="text-sm font-extrabold text-[#153264] sm:text-base">
+                              {item.title}
+                            </h3>
+                          </div>
+                          <p className="mt-2 text-xs leading-relaxed text-[#153264]/80 sm:text-sm">
+                            {item.desc}
+                          </p>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Block 2: Royal Blue QR Frame matching Poster 4 (Mobile: 2nd | Desktop: top-left) */}
+              <div className="order-2 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-1">
                 <div className="overflow-hidden rounded-3xl border-4 border-[#194696] bg-[#194696] p-5 text-white shadow-[0_18px_40px_rgba(25,70,150,0.28)] sm:p-6">
                   <div className="rounded-2xl bg-white p-4 text-center shadow-inner">
                     <img
@@ -707,167 +935,123 @@ export default function Tarang() {
                     </p>
                   </div>
                 </div>
-
-                {/* Bank details compact card for mobile / NEFT */}
-                <div className="mt-4 rounded-3xl border border-[#153264]/15 bg-white p-4 shadow-sm sm:p-5 space-y-2.5">
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#194696]">
-                    Bank Transfer Details
-                  </p>
-                  <div className="space-y-2 text-xs sm:text-sm">
-                    {BANK_DETAILS.map((detail) => (
-                      <div
-                        key={detail.label}
-                        className="flex items-center justify-between gap-2 rounded-xl bg-[#f4f8fd] px-3 py-2"
-                      >
-                        <div className="min-w-0">
-                          <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                            {detail.label}
-                          </span>
-                          <span className="font-bold text-[#153264] break-words">
-                            {detail.value}
-                          </span>
-                        </div>
-                        {detail.copyValue && (
-                          <button
-                            type="button"
-                            onClick={() => handleCopy(detail.label, detail.copyValue)}
-                            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#153264]/20 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#153264] transition hover:border-[#194696] hover:bg-[#194696] hover:text-white"
-                            aria-label={`Copy ${detail.label}`}
-                          >
-                            {copiedKey === detail.label ? (
-                              <>
-                                <Check size={12} className="text-emerald-600" />
-                                <span className="text-emerald-600">Copied</span>
-                              </>
-                            ) : (
-                              <>
-                                <Copy size={12} />
-                                Copy
-                              </>
-                            )}
-                          </button>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
               </div>
 
-              {/* Right: Poster 4 Message + Kit Breakdown + Quick Tier Reference */}
-              <div className="space-y-6 lg:col-span-7">
-                <div className="space-y-2">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#d41367]">
-                    A Small Contribution. A Bigger Smile.
-                  </p>
-                  <h2 className="text-3xl font-black uppercase leading-tight text-[#d41367] sm:text-4xl">
-                    Provide Them a Day Full of Joy and Happiness!
-                  </h2>
-                  <p className="inline-block rounded-lg bg-[#f5b027]/25 px-3 py-1 text-sm font-extrabold text-[#b45309]">
-                    *No Minimum / Maximum Contribution — sponsor one child, multiple children, or contribute any amount.
-                  </p>
-                </div>
-
-                {/* Quick reference selector */}
-                <div className="space-y-3">
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#153264]/70">
-                    Choose Your Contribution (Updates QR &amp; UPI Amount)
-                  </p>
-                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                    {CHILD_TIERS.map((tier) => {
-                      const active = selectedTier === tier.count
-                      return (
-                        <button
-                          key={tier.count}
-                          type="button"
-                          onClick={() => {
-                            setSelectedTier(tier.count)
-                            setCustomAmount('')
-                          }}
-                          aria-pressed={active}
-                          className={`rounded-2xl border-2 px-3 py-2.5 text-left transition ${active
+              {/* Block 3: Choose Your Contribution (Mobile: just below QR | Desktop: below Block 1 on right) */}
+              <div className="order-3 space-y-3 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-start-2">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#153264]/70">
+                  Choose Your Contribution (Updates QR &amp; UPI Amount)
+                </p>
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                  {CHILD_TIERS.map((tier) => {
+                    const active = selectedTier === tier.count
+                    return (
+                      <button
+                        key={tier.count}
+                        type="button"
+                        onClick={() => {
+                          setSelectedTier(tier.count)
+                          setCustomAmount('')
+                        }}
+                        aria-pressed={active}
+                        className={`rounded-2xl border-2 px-3 py-2.5 text-left transition ${active
                             ? 'border-[#194696] bg-[#194696] text-white shadow-md'
                             : 'border-[#153264]/15 bg-white text-[#153264] hover:border-[#194696]/50'
+                          }`}
+                      >
+                        <div
+                          className={`text-[11px] font-bold ${active ? 'text-sky-200' : 'text-slate-500'
                             }`}
                         >
-                          <div
-                            className={`text-[11px] font-bold ${active ? 'text-sky-200' : 'text-slate-500'
-                              }`}
-                          >
-                            {tier.label}
-                          </div>
-                          <div className="text-lg font-black">{tier.amount}</div>
-                        </button>
-                      )
-                    })}
-                  </div>
+                          {tier.label}
+                        </div>
+                        <div className="text-lg font-black">{tier.amount}</div>
+                      </button>
+                    )
+                  })}
+                </div>
 
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                    <label htmlFor="custom-sponsorship-amount" className="text-xs font-extrabold text-[#153264] shrink-0">
-                      Or enter custom amount (₹):
-                    </label>
-                    <div className="relative flex-1 sm:max-w-56">
-                      <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-black text-[#194696]">
-                        ₹
-                      </span>
-                      <input
-                        id="custom-sponsorship-amount"
-                        type="number"
-                        min="1"
-                        step="1"
-                        inputMode="numeric"
-                        placeholder="e.g. 1500"
-                        value={customAmount}
-                        onFocus={() => setSelectedTier('custom')}
-                        onChange={(event) => {
-                          setSelectedTier('custom')
-                          setCustomAmount(event.target.value)
-                        }}
-                        className={`w-full rounded-xl border-2 bg-white py-2 pl-8 pr-3 text-sm font-bold text-[#153264] outline-none transition ${selectedTier === 'custom'
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                  <label htmlFor="custom-sponsorship-amount" className="text-xs font-extrabold text-[#153264] shrink-0">
+                    Or enter custom amount (₹):
+                  </label>
+                  <div className="relative flex-1 sm:max-w-56">
+                    <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-black text-[#194696]">
+                      ₹
+                    </span>
+                    <input
+                      id="custom-sponsorship-amount"
+                      type="number"
+                      min="1"
+                      step="1"
+                      inputMode="numeric"
+                      placeholder="e.g. 1500"
+                      value={customAmount}
+                      onFocus={() => setSelectedTier('custom')}
+                      onChange={(event) => {
+                        setSelectedTier('custom')
+                        setCustomAmount(event.target.value)
+                      }}
+                      className={`w-full rounded-xl border-2 bg-white py-2 pl-8 pr-3 text-sm font-bold text-[#153264] outline-none transition ${selectedTier === 'custom'
                           ? 'border-[#194696] ring-2 ring-[#194696]/15'
                           : 'border-[#153264]/15 focus:border-[#194696]'
-                          }`}
-                      />
-                    </div>
+                        }`}
+                    />
                   </div>
                 </div>
-
-                {/* What ₹599 provides */}
-                <div className="space-y-3">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#153264]">
-                    What Your Contribution Helps Provide
-                  </p>
-                  <div className="grid gap-3.5 sm:grid-cols-2">
-                    {SPONSORSHIP_ITEMS.map((item) => {
-                      const Icon = item.icon
-                      return (
-                        <div
-                          key={item.title}
-                          className="rounded-2xl border border-[#153264]/15 bg-white p-4 shadow-2xs"
-                        >
-                          <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f5b027]/20 text-[#153264]">
-                              <Icon size={20} />
-                            </div>
-                            <h3 className="text-sm font-extrabold text-[#153264] sm:text-base">
-                              {item.title}
-                            </h3>
-                          </div>
-                          <p className="mt-2 text-xs leading-relaxed text-[#153264]/80 sm:text-sm">
-                            {item.desc}
-                          </p>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </div>
-
-                <p
-                  className="pt-1 text-center text-3xl font-bold text-[#153264] sm:text-left sm:text-4xl"
-                  style={{ fontFamily: "'Caveat', cursive" }}
-                >
-                  A small gesture for their smiles!
-                </p>
               </div>
+
+              {/* Block 4: Bank details compact card (Mobile: 4th | Desktop: bottom-left) */}
+              <div className="order-4 rounded-3xl border border-[#153264]/15 bg-white p-4 shadow-sm sm:p-5 space-y-2.5 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:row-span-2">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#194696]">
+                  Bank Transfer Details
+                </p>
+                <div className="space-y-2 text-xs sm:text-sm">
+                  {BANK_DETAILS.map((detail) => (
+                    <div
+                      key={detail.label}
+                      className="flex items-center justify-between gap-2 rounded-xl bg-[#f4f8fd] px-3 py-2"
+                    >
+                      <div className="min-w-0">
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                          {detail.label}
+                        </span>
+                        <span className="font-bold text-[#153264] break-words">
+                          {detail.value}
+                        </span>
+                      </div>
+                      {detail.copyValue && (
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(detail.label, detail.copyValue)}
+                          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#153264]/20 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#153264] transition hover:border-[#194696] hover:bg-[#194696] hover:text-white"
+                          aria-label={`Copy ${detail.label}`}
+                        >
+                          {copiedKey === detail.label ? (
+                            <>
+                              <Check size={12} className="text-emerald-600" />
+                              <span className="text-emerald-600">Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy size={12} />
+                              Copy
+                            </>
+                          )}
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Block 5: Tagline (Mobile: 5th | Desktop: bottom-right) */}
+              <p
+                className="order-5 pt-1 text-center text-3xl font-bold text-[#153264] sm:text-4xl lg:order-none lg:col-span-7 lg:col-start-6 lg:row-start-3 lg:text-left"
+                style={{ fontFamily: "'Caveat', cursive" }}
+              >
+                A small gesture for their smiles!
+              </p>
             </div>
           </section>
 
@@ -938,29 +1122,29 @@ export default function Tarang() {
                     </div>
 
                     <div className="rounded-[2rem] border-[3px] border-[#153264] bg-[#fffdf8] p-1 shadow-[0_14px_34px_rgba(21,50,100,0.1)]">
-                      <div className="flex flex-col items-center justify-center gap-6 rounded-[1.7rem] border-[3px] border-[#f5b027] bg-white px-6 py-8 md:flex-row md:flex-wrap md:gap-10 md:px-10">
+                      <div className="flex flex-col items-center justify-center gap-6 rounded-[1.7rem] border-[3px] border-[#f5b027] bg-white px-5 py-8 sm:px-8 md:flex-row md:flex-wrap md:gap-10 md:px-10">
                         <img
                           src="/assets/Events/tarang/ssmrv-logo.png"
                           alt="Rotaract Club of S.S.M.R.V. College"
-                          className="h-16 w-auto max-w-[220px] object-contain sm:h-20"
+                          className="h-auto w-[78%] max-w-[270px] object-contain md:h-20 md:w-auto md:max-w-[220px]"
                         />
                         <span
                           aria-hidden="true"
-                          className="h-px w-24 bg-[#153264]/15 md:h-14 md:w-px"
-                        />
-                        <img
-                          src="/assets/Events/tarang/nmims-logo.png"
-                          alt="Rotaract Club of NMIMS"
-                          className="h-16 w-auto max-w-[200px] object-contain sm:h-20"
-                        />
-                        <span
-                          aria-hidden="true"
-                          className="h-px w-24 bg-[#153264]/15 md:h-14 md:w-px"
+                          className="h-px w-28 bg-[#153264]/15 md:h-14 md:w-px"
                         />
                         <img
                           src="/assets/Events/tarang/bangalore-high-grounds-logo.png"
                           alt="Rotaract Club of Bangalore High Grounds"
-                          className="h-16 w-auto max-w-[210px] object-contain sm:h-20"
+                          className="h-auto w-[68%] max-w-[240px] object-contain md:h-20 md:w-auto md:max-w-[210px]"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="h-px w-28 bg-[#153264]/15 md:h-14 md:w-px"
+                        />
+                        <img
+                          src="/assets/Events/tarang/nmims-logo.png"
+                          alt="Rotaract Club of NMIMS"
+                          className="h-auto w-[72%] max-w-[250px] object-contain md:h-20 md:w-auto md:max-w-[200px]"
                         />
                       </div>
                     </div>
