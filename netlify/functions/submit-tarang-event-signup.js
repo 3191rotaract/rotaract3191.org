@@ -3,9 +3,11 @@ import { TARANG_COMMITTEE_SCRIPT_URL } from './_lib/sheetsConfig.mjs'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const YES_NO_PATTERN = /^(yes|no)$/
+const REGISTRATION_CLOSE_AT = Date.UTC(2026, 11, 3, 18, 29, 0)
 
 export default createSheetsFormHandler({
   scriptUrl: TARANG_COMMITTEE_SCRIPT_URL,
+  closed: () => Date.now() >= REGISTRATION_CLOSE_AT,
   sheetName: 'Tarang Event SignUp',
   fields: [
     { name: 'zoneName', required: true, maxLength: 80 },

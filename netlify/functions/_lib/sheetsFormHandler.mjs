@@ -38,7 +38,8 @@ export function createSheetsFormHandler({ sheetName, fields, files, uniqueFields
       return jsonResponse(405, { error: 'Method not allowed' })
     }
 
-    if (closed) {
+    const isClosed = typeof closed === 'function' ? closed() : closed
+    if (isClosed) {
       return jsonResponse(410, { error: 'This form is closed and no longer accepting submissions.' })
     }
 
