@@ -25,18 +25,13 @@ import { ZONES } from '../data/zones.js'
 const COMMITTEES = [
   'Backstage',
   'Decoration',
-  'Emcee',
-  'Finance',
   'Food',
   'Hospitality',
   'Logistics',
   'Operations',
-  'Outreach',
   'Photography & Videography',
-  'PR & Design',
   'Registration',
   'Volunteering - SAA',
-  'Sponsorship',
   'Transportation',
 ]
 
