@@ -35,6 +35,7 @@ const AvenueDirectorsData = lazy(() => import('./pages/AvenueDirectorsData.jsx')
 const ConferenceCoreTeam = lazy(() => import('./pages/ConferenceCoreTeam.jsx'))
 const WheelsOfHope = lazy(() => import('./pages/WheelsOfHope.jsx'))
 const Tarang = lazy(() => import('./pages/Tarang.jsx'))
+const Vaayu = lazy(() => import('./pages/Vaayu.jsx'))
 const TopGunRecognition = lazy(() => import('./pages/TopGunRecognition.jsx'))
 
 function App() {
@@ -76,6 +77,7 @@ function App() {
                 instead of the site's default Navbar/Footer. */}
             <Route path="roh-se-roobaroo" element={<RohSeRooBaroo />} />
             <Route path="tarang" element={<Tarang />} />
+            <Route path="vaayu" element={<Vaayu />} />
 
             <Route element={<SiteLayout />}>
               <Route index element={<Home />} />
