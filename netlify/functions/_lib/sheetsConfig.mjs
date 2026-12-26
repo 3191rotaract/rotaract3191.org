@@ -17,3 +17,7 @@ export const TOP_GUN_RECOGNITION_SCRIPT_URL = 'https://script.google.com/macros/
 // Separate Apps Script Web App deployment for Tarang Committee Signup.
 // Paste the /exec URL deployed from the new Tarang spreadsheet here.
 export const TARANG_COMMITTEE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzNw0WkFUIrz-Vt5mIFH_kp2apLRlcNkFf5dB5NKkeZ1vf81M-4yoYAwyEhwgBx3NWl/exec'
+
+// Separate Apps Script Web App deployment for Vaayu Committee Signup.
+// Paste the /exec URL deployed from the Vaayu Committee Signup spreadsheet here.
+export const VAAYU_COMMITTEE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxkb_1WQMQa-eCH2NwCxH4-_B05UZuc0ApUFpNjCC2oeddn7e5-CkKLBmcWqQbsv65lYA/exec'

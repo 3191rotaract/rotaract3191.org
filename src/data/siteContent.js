@@ -14,6 +14,7 @@ export const navItems = [
   {
     label: 'Events',
     dropdown: [
+      { label: 'Vaayu', path: '/vaayu' },
       { label: 'Tarang', path: '/tarang' },
       { label: 'Wheels of Hope', path: '/wheels-of-hope' },
       { label: 'Calendar', path: '/calendar' }
@@ -22,6 +23,7 @@ export const navItems = [
   {
     label: 'Forms',
     dropdown: [
+      { label: 'Vaayu Committee Signup', path: '/vaayu-committee-signup' },
       { label: 'Avenue Directors Data', path: '/avenue-directors-data' },
       { label: 'Naada Habba Chair Nominations', path: '/Naada-Habba-Chair-Nominations' },
       { label: 'Tarang Chair Nominations', path: '/Tarang-Chair-Nominations' },
