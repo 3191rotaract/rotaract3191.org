@@ -17,12 +17,23 @@ import VaayuSpaceCanvas from '../components/vaayu/VaayuSpaceCanvas.jsx'
 ───────────────────────────────────────────────────────────────────────────── */
 const VAAYU_CONFIG = {
   registrationFormUrl: 'https://go.rotaract3191.org/vaayu',
-  joinTeamFormUrl: 'https://forms.gle/YOUR_JOIN_TEAM_LINK',
+  joinTeamFormUrl: '/vaayu-committee-signup',
   mainSiteUrl: '/',
   eventStartIso: '2027-03-13T09:00:00+05:30',
   assets: {
     vaayuLogo: '/assets/brand-centre/2026-27/event-logos/Vaayu.png',
     rotaract3191Dark: '/assets/brand-centre/2026-27/Rotaract 3191 Masterbrand - White.png',
+    clubPresentationIcon: '/assets/Events/vaayu/club-presentation-icon.png',
+    handmadeBannerIcon: '/assets/Events/vaayu/handmade-banner-icon.png',
+    houseOfFriendshipIcon: '/assets/Events/vaayu/house-of-friendship-icon.png',
+    entertainmentIcon: '/assets/Events/vaayu/entertainment-icon.png',
+    businessSessionIcon: '/assets/Events/vaayu/business-session-icon.png',
+    zonalLogos: [
+      { name: 'Zone Mirage', src: '/assets/brand-centre/2026-27/zonal-logos/mirage.webp' },
+      { name: 'Zone Rafale', src: '/assets/brand-centre/2026-27/zonal-logos/rafale.webp' },
+      { name: 'Zone Sukhoi', src: '/assets/brand-centre/2026-27/zonal-logos/sukhoi.webp' },
+      { name: 'Zone Tejas', src: '/assets/brand-centre/2026-27/zonal-logos/tejas.webp' },
+    ],
     rotary3191Dark: '/assets/brand-centre/2026-27/Rotary 3191 Masterbrand - White & Gold.png',
     createLastingImpact: '/assets/brand-centre/2026-27/Create Lasting Impact - Plain.png',
     preloaderVideo: '/assets/Events/vaayu/vaayu-preloader.mp4',
@@ -290,77 +301,75 @@ function Reveal({ children, delay = 0, className = '' }) {
   )
 }
 
-function HighlightGlyph({ index, strokeColor }) {
-  const common = {
-    stroke: strokeColor,
-    strokeWidth: '1.35',
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
-    fill: 'none',
-  }
-
+function HighlightGlyph({ index }) {
   if (index === '01') {
-    // Zonal Roll Call — Squadron Compass & Wings
+    // Zonal Roll Call — 4 District Squadron Crests
     return (
-      <svg viewBox="0 0 96 96" className="h-24 w-24 sm:h-28 sm:w-28" aria-hidden="true">
-        <circle cx="48" cy="48" r="36" {...common} strokeDasharray="3 5" opacity="0.55" />
-        <circle cx="48" cy="48" r="24" {...common} opacity="0.8" />
-        <polygon points="48,14 55,41 82,48 55,55 48,82 41,55 14,48 41,41" {...common} />
-        <circle cx="48" cy="48" r="4" {...common} />
-      </svg>
+      <div className="grid w-full max-w-[180px] grid-cols-2 gap-3 sm:max-w-[216px] sm:gap-3.5">
+        {VAAYU_CONFIG.assets.zonalLogos.map((zone) => (
+          <img
+            key={zone.name}
+            src={zone.src}
+            alt={zone.name}
+            loading="lazy"
+            className="h-16 w-full object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)] sm:h-20"
+          />
+        ))}
+      </div>
     )
   }
   if (index === '02') {
-    // Club Presentation — Architectural Lectern & Stage Frame
+    // Club Presentation
     return (
-      <svg viewBox="0 0 96 96" className="h-24 w-24 sm:h-28 sm:w-28" aria-hidden="true">
-        <rect x="16" y="20" width="64" height="42" {...common} opacity="0.85" />
-        <line x1="26" y1="34" x2="70" y2="34" {...common} opacity="0.55" />
-        <polygon points="48,40 57,54 39,54" {...common} />
-        <line x1="48" y1="62" x2="48" y2="76" {...common} />
-        <line x1="30" y1="76" x2="66" y2="76" {...common} />
-      </svg>
+      <img
+        src={VAAYU_CONFIG.assets.clubPresentationIcon}
+        alt="Club Presentation"
+        loading="lazy"
+        className="h-28 w-28 object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.45)] sm:h-32 sm:w-32"
+      />
     )
   }
   if (index === '03') {
-    // Handmade Banner Competition — Heritage Heraldic Standard
+    // Handmade Banner Competition
     return (
-      <svg viewBox="0 0 96 96" className="h-24 w-24 sm:h-28 sm:w-28" aria-hidden="true">
-        <line x1="22" y1="18" x2="74" y2="18" {...common} />
-        <path d="M28 18 V68 L48 79 L68 68 V18" {...common} />
-        <circle cx="48" cy="43" r="11" {...common} />
-        <path d="M48 27 V59 M32 43 H64" {...common} opacity="0.65" />
-      </svg>
+      <img
+        src={VAAYU_CONFIG.assets.handmadeBannerIcon}
+        alt="Handmade Banner Competition"
+        loading="lazy"
+        className="h-28 w-28 object-contain drop-shadow-[0_6px_14px_rgba(10,29,66,0.22)] sm:h-32 sm:w-32"
+      />
     )
   }
   if (index === '04') {
-    // House of Friendship — Interlocked Rotary/Fellowship Rings
+    // House of Friendship
     return (
-      <svg viewBox="0 0 96 96" className="h-24 w-24 sm:h-28 sm:w-28" aria-hidden="true">
-        <circle cx="38" cy="48" r="19" {...common} />
-        <circle cx="58" cy="48" r="19" {...common} />
-        <circle cx="48" cy="48" r="34" {...common} strokeDasharray="2 6" opacity="0.45" />
-      </svg>
+      <img
+        src={VAAYU_CONFIG.assets.houseOfFriendshipIcon}
+        alt="House of Friendship"
+        loading="lazy"
+        className="h-28 w-28 object-contain drop-shadow-[0_6px_14px_rgba(10,29,66,0.18)] sm:h-32 sm:w-32"
+      />
     )
   }
   if (index === '05') {
-    // Entertainment — Harmonic Spotlight Rays
+    // Entertainment
     return (
-      <svg viewBox="0 0 96 96" className="h-24 w-24 sm:h-28 sm:w-28" aria-hidden="true">
-        <circle cx="48" cy="48" r="28" {...common} opacity="0.45" />
-        <path d="M22 50 Q34 26 48 50 T74 50" {...common} />
-        <path d="M26 60 Q37 42 48 60 T70 60" {...common} opacity="0.7" />
-        <polygon points="48,18 52,26 44,26" {...common} />
-      </svg>
+      <img
+        src={VAAYU_CONFIG.assets.entertainmentIcon}
+        alt="Entertainment"
+        loading="lazy"
+        className="h-28 w-28 object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.45)] sm:h-32 sm:w-32"
+      />
     )
   }
-  // 06 — Business Session: Precision Charter & Quorum Lines
+  // 06 — Business Session
   return (
-    <svg viewBox="0 0 96 96" className="h-24 w-24 sm:h-28 sm:w-28" aria-hidden="true">
-      <polygon points="48,16 76,32 76,64 48,80 20,64 20,32" {...common} />
-      <polygon points="48,28 65,38 65,58 48,68 31,58 31,38" {...common} opacity="0.65" />
-      <line x1="48" y1="16" x2="48" y2="80" {...common} opacity="0.4" />
-    </svg>
+    <img
+      src={VAAYU_CONFIG.assets.businessSessionIcon}
+      alt="Business Session"
+      loading="lazy"
+      className="h-28 w-28 object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.45)] sm:h-32 sm:w-32"
+    />
   )
 }
 
@@ -846,7 +855,7 @@ export default function Vaayu() {
               <img
                 src={VAAYU_CONFIG.assets.vaayuLogo}
                 alt="VAAYU"
-                className="h-11 w-11 shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] sm:h-12 sm:w-12"
+                className="h-10 w-10 shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] sm:h-11 sm:w-11"
               />
             </a>
 
@@ -862,15 +871,13 @@ export default function Vaayu() {
                 </a>
               ))}
 
-              <a
-                href={VAAYU_CONFIG.joinTeamFormUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to={VAAYU_CONFIG.joinTeamFormUrl}
                 className="inline-flex items-center gap-1 px-3 py-2 text-xs font-medium tracking-wide text-[var(--vaayu-ice)] transition-colors hover:text-[var(--vaayu-gold-light)]"
               >
                 Join Team Vaayu
                 <ArrowUpRight size={13} style={{ color: 'var(--vaayu-gold)' }} />
-              </a>
+              </Link>
 
               <span
                 aria-hidden="true"
@@ -965,16 +972,14 @@ export default function Vaayu() {
                       <span>{item.label}</span>
                     </a>
                   ))}
-                  <a
-                    href={VAAYU_CONFIG.joinTeamFormUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    to={VAAYU_CONFIG.joinTeamFormUrl}
                     onClick={() => setDrawerOpen(false)}
                     className="flex min-h-[48px] items-center justify-between text-sm font-medium text-[var(--vaayu-ice)] transition-colors hover:text-[var(--vaayu-gold-light)]"
                   >
                     <span>Join Team Vaayu</span>
                     <ArrowUpRight size={15} style={{ color: 'var(--vaayu-gold)' }} />
-                  </a>
+                  </Link>
                 </div>
               </div>
 
@@ -1064,7 +1069,7 @@ export default function Vaayu() {
             </div>
 
             {/* 2. VAAYU Seal Logo (Between Subtitle & Countdown on Mobile, Right Column on Desktop) */}
-            <div className="relative -my-4 flex items-center justify-center sm:-my-5 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:-my-8 lg:self-center">
+            <div className="relative flex items-center justify-center py-2 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:py-0 lg:self-center">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute h-[135%] w-[135%] rounded-full"
@@ -1076,7 +1081,7 @@ export default function Vaayu() {
               <img
                 src={VAAYU_CONFIG.assets.vaayuLogo}
                 alt="VAAYU — The 4th Annual District Rotaract Conference Seal"
-                className="vaayu-hero-seal relative h-[min(82vw,340px)] w-[min(82vw,340px)] object-contain drop-shadow-[0_18px_42px_rgba(0,0,0,0.68)] sm:h-[380px] sm:w-[380px] lg:h-[min(48vw,600px)] lg:w-[min(48vw,600px)]"
+                className="vaayu-hero-seal relative h-[min(66vw,265px)] w-[min(66vw,265px)] object-contain drop-shadow-[0_18px_42px_rgba(0,0,0,0.68)] sm:h-[310px] sm:w-[310px] lg:h-[min(40vw,490px)] lg:w-[min(40vw,490px)]"
               />
             </div>
 
@@ -1397,37 +1402,31 @@ export default function Vaayu() {
                       bg: 'linear-gradient(155deg, #0A1D42 0%, #1F4E8C 100%)',
                       titleColor: 'var(--vaayu-white)',
                       borderColor: isCenter ? 'var(--vaayu-gold)' : 'rgba(200,216,234,0.28)',
-                      strokeColor: '#F3D58D',
                     },
                     {
                       bg: 'linear-gradient(155deg, #2B3038 0%, #111316 100%)',
                       titleColor: 'var(--vaayu-white)',
                       borderColor: isCenter ? 'var(--vaayu-ice)' : 'rgba(169,176,184,0.26)',
-                      strokeColor: '#C8D8EA',
                     },
                     {
                       bg: 'linear-gradient(155deg, #E2B454 0%, #B77E24 58%, #8E5E18 100%)',
                       titleColor: '#0A1D42',
                       borderColor: isCenter ? '#F3D58D' : 'rgba(243,213,141,0.35)',
-                      strokeColor: '#0A1D42',
                     },
                     {
                       bg: 'linear-gradient(155deg, #F5F8FC 0%, #C8D8EA 100%)',
                       titleColor: '#0A1D42',
                       borderColor: isCenter ? '#1F4E8C' : 'rgba(200,216,234,0.45)',
-                      strokeColor: '#0A1D42',
                     },
                     {
                       bg: 'linear-gradient(155deg, #1F4E8C 0%, #0A1D42 100%)',
                       titleColor: 'var(--vaayu-white)',
                       borderColor: isCenter ? 'var(--vaayu-gold)' : 'rgba(200,216,234,0.28)',
-                      strokeColor: '#F3D58D',
                     },
                     {
                       bg: 'linear-gradient(155deg, #181B22 0%, #3A2A12 65%, #111316 100%)',
                       titleColor: 'var(--vaayu-gold-light)',
                       borderColor: isCenter ? 'var(--vaayu-gold)' : 'rgba(214,160,52,0.35)',
-                      strokeColor: '#D6A034',
                     },
                   ]
 
@@ -1489,7 +1488,7 @@ export default function Vaayu() {
 
                       {/* Centered Small Emblem */}
                       <div className="relative z-10 flex items-center justify-center">
-                        <HighlightGlyph index={item.index} strokeColor={theme.strokeColor} />
+                        <HighlightGlyph index={item.index} />
                       </div>
                     </button>
                   )

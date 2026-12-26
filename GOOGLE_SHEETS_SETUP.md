@@ -153,6 +153,23 @@ The **Tarang Event SignUp Form** also uses this Tarang spreadsheet. Its first
 submission automatically creates a separate **Tarang Event SignUp** tab in the
 same spreadsheet.
 
+### Separate sheet: Vaayu Committee Signup
+
+The Vaayu Committee Signup form (`/vaayu-committee-signup`) uses its own
+spreadsheet named **Vaayu Committee Signup**:
+
+1. Create a new blank Google Spreadsheet named **Vaayu Committee Signup**.
+2. Open **Extensions → Apps Script** in that spreadsheet.
+3. Paste in the contents of [`google-apps-script/Code.gs`](./google-apps-script/Code.gs).
+4. Deploy it as a Web App with **Execute as: Me** and **Who has access: Anyone**.
+5. Copy the new `/exec` URL.
+6. Put that URL in `VAAYU_COMMITTEE_SCRIPT_URL` in
+   `netlify/functions/_lib/sheetsConfig.mjs`.
+7. Deploy the website.
+
+The first submission automatically creates the **Vaayu Committee Signup** tab
+in that spreadsheet.
+
 ## Second sheet: Avenue Directors Data
 
 The Avenue Directors Data form (`/avenue-directors-data`) is deliberately

@@ -36,6 +36,7 @@ const ConferenceCoreTeam = lazy(() => import('./pages/ConferenceCoreTeam.jsx'))
 const WheelsOfHope = lazy(() => import('./pages/WheelsOfHope.jsx'))
 const Tarang = lazy(() => import('./pages/Tarang.jsx'))
 const Vaayu = lazy(() => import('./pages/Vaayu.jsx'))
+const VaayuCommitteeSignup = lazy(() => import('./pages/VaayuCommitteeSignup.jsx'))
 const TopGunRecognition = lazy(() => import('./pages/TopGunRecognition.jsx'))
 
 function App() {
@@ -106,6 +107,7 @@ function App() {
               <Route path="RotaCamp-Chair-Nominations" element={<RotaCampChairNominations />} />
               <Route path="avenue-directors-data" element={<AvenueDirectorsData />} />
               <Route path="conference-core-team" element={<ConferenceCoreTeam />} />
+              <Route path="vaayu-committee-signup" element={<VaayuCommitteeSignup />} />
               <Route path="wheels-of-hope" element={<WheelsOfHope />} />
               <Route path="top-gun-rotaractors-recognition" element={<TopGunRecognition />} />
               <Route path="*" element={<NotFound />} />
